@@ -41,8 +41,21 @@ def main():
                 page.route('https://www.youtube-nocookie.com/**',lambda r:r.fulfill(body='<html><body>Official player fixture</body></html>',content_type='text/html'))
                 page.goto(f'http://127.0.0.1:{server.server_port}/channelqueue/')
                 assert page.locator('#desk').is_hidden();assert not requests
+                page.locator('#subject').select_option('science')
+                page.get_by_role('button',name='Ocean Networks Canada').click()
+                assert page.locator('#source-input').input_value()=='@OceanNetworksCanada'
+                assert page.locator('#feed-link').get_attribute('href').endswith('?subject=science')
+                assert not requests
                 page.locator('#agree').check();page.locator('#start').click()
-                page.locator('.search-details summary').click();page.locator('#query').fill('Urban gardening');page.locator('#search-form button').click()
+                assert not requests
+                page.locator('#open-form button').click()
+                page.locator('#results .video-card').first.wait_for()
+                assert 'handle=%40OceanNetworksCanada' in requests[0]
+                count=len(requests)
+                page.locator('#subject').select_option('internet')
+                page.get_by_role('button',name='RIPE Atlas').click()
+                assert page.locator('#query').input_value()=='RIPE Atlas' and len(requests)==count
+                page.locator('#query').fill('Urban gardening');page.locator('#search-form button').click()
                 page.locator('#results').get_by_role('button',name='Open channel').click()
                 page.locator('#results .video-card').nth(1).wait_for();assert any('q=Urban+gardening' in u for u in requests)
                 page.locator('#save-source').click();assert page.locator('#source-count').inner_text()=='1'

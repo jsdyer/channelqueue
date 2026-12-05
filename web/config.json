@@ -1,5 +1,192 @@
 {
   "api_base": "https://coolcode-visitor-api.jeffdyer.workers.dev",
-  "starter_topics": ["Space science", "Linux learning", "Travel research", "Cooking techniques"],
-  "max_loaded_videos": 500
+  "starter_topics": [
+    "Space science",
+    "Linux learning",
+    "Travel research",
+    "Cooking techniques"
+  ],
+  "max_loaded_videos": 500,
+  "channels": {
+    "OceanNetworksCanada": "Ocean Networks Canada",
+    "CanadianSpaceAgency": "Canadian Space Agency",
+    "NASA": "NASA",
+    "RIPENCC": "RIPE NCC",
+    "45Drives": "45Drives",
+    "HalifaxRegionalMunicipality": "Halifax Regional Municipality",
+    "CityofVancouver": "City of Vancouver",
+    "BCWildfireService": "BC Wildfire Service",
+    "CivicTechTO": "Civic Tech Toronto",
+    "StatisticsCanada": "Statistics Canada",
+    "QGIS": "QGIS",
+    "NFB": "National Film Board",
+    "CBCNews": "CBC News",
+    "GlobalNews": "Global News",
+    "TVOtoday": "TVO Today",
+    "VIArailCanada": "VIA Rail Canada",
+    "ParksCanada": "Parks Canada",
+    "TransportCanada": "Transport Canada",
+    "BankofCanadaOfficial": "Bank of Canada"
+  },
+  "subjects": [
+    {
+      "id": "science",
+      "title": "Nature, space & radio",
+      "channels": [
+        "OceanNetworksCanada",
+        "CanadianSpaceAgency",
+        "NASA"
+      ],
+      "queries": [
+        "RASC Vancouver",
+        "Halifax amateur radio",
+        "Birds Canada"
+      ]
+    },
+    {
+      "id": "internet",
+      "title": "Internet, digital rights & open source",
+      "channels": [
+        "RIPENCC",
+        "45Drives"
+      ],
+      "queries": [
+        "Vancouver Linux Users Group",
+        "RIPE Atlas",
+        "Canadian Internet exchanges"
+      ]
+    },
+    {
+      "id": "regional-data",
+      "title": "Local & provincial data",
+      "channels": [
+        "HalifaxRegionalMunicipality",
+        "CityofVancouver",
+        "BCWildfireService"
+      ],
+      "queries": [
+        "Langley Township council",
+        "Nova Scotia open data",
+        "BC Data Catalogue"
+      ]
+    },
+    {
+      "id": "civic-tech",
+      "title": "Open government & civic tech",
+      "channels": [
+        "CivicTechTO",
+        "StatisticsCanada"
+      ],
+      "queries": [
+        "Open North Canada",
+        "Civic Tech Vancouver",
+        "Canadian open government"
+      ]
+    },
+    {
+      "id": "maps-archives",
+      "title": "Maps, libraries & archives",
+      "channels": [
+        "QGIS",
+        "NFB"
+      ],
+      "queries": [
+        "Library and Archives Canada",
+        "Halifax Municipal Archives",
+        "Vancouver historical maps"
+      ]
+    },
+    {
+      "id": "access",
+      "title": "Freedom of information & accountability",
+      "channels": [
+        "CivicTechTO"
+      ],
+      "queries": [
+        "BC freedom of information",
+        "CanLII",
+        "Canadian access to information"
+      ]
+    },
+    {
+      "id": "journalism",
+      "title": "Journalism & education",
+      "channels": [
+        "CBCNews",
+        "GlobalNews",
+        "TVOtoday"
+      ],
+      "queries": [
+        "Canadian Association of Journalists",
+        "Canadian Geographic",
+        "King’s journalism Halifax"
+      ]
+    },
+    {
+      "id": "industry",
+      "title": "Consumer, health & industry data",
+      "channels": [
+        "StatisticsCanada",
+        "45Drives"
+      ],
+      "queries": [
+        "Canadian Institute for Health Information",
+        "Open Food Facts",
+        "Payments Canada"
+      ]
+    },
+    {
+      "id": "developers",
+      "title": "Developers & makers",
+      "channels": [
+        "45Drives",
+        "QGIS",
+        "CivicTechTO"
+      ],
+      "queries": [
+        "Windsor Hackforge",
+        "Vancouver Hack Space",
+        "Manitoba Unix User Group"
+      ]
+    },
+    {
+      "id": "security",
+      "title": "Security & digital research",
+      "channels": [
+        "RIPENCC"
+      ],
+      "queries": [
+        "OWASP Vancouver",
+        "Halifax BSides",
+        "Canadian Centre for Cyber Security"
+      ]
+    },
+    {
+      "id": "travel",
+      "title": "Transport, trails & travel",
+      "channels": [
+        "VIArailCanada",
+        "ParksCanada",
+        "TransportCanada"
+      ],
+      "queries": [
+        "Port of Halifax",
+        "BC Ferries",
+        "Trans Canada Trail"
+      ]
+    },
+    {
+      "id": "markets",
+      "title": "Investing, business & housing",
+      "channels": [
+        "BankofCanadaOfficial",
+        "StatisticsCanada"
+      ],
+      "queries": [
+        "FAIR Canada investor education",
+        "Canadian Real Estate Association",
+        "Canadian securities regulation"
+      ]
+    }
+  ]
 }

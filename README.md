@@ -3,7 +3,7 @@
 A private research desk for public YouTube videos: collect sources, organize a learning queue, write timestamp notes, and choose where to resume. [Use Channel Queue](https://coolcode.ca/channelqueue/).
 
 <!-- coolcode:guide -->
-Paste a public video, playlist or channel URL, a channel @handle, or a video ID. Explore loaded videos, filter by keywords or length, then add bookmarks to your own learning queue with topics, manual resume positions and timestamp notes. Saved workspace files contain your annotations and links; refresh YouTube details when reopening them. Playback uses the official YouTube player and restricted or child-directed videos open on YouTube instead.
+Browse Canadian community subjects before opening the workspace. Pick a public channel or a search idea, then submit the filled form after accepting the terms. Each subject links to related Feed Harbour lists and community resources. Paste a public video, playlist or channel URL, a channel @handle, or a video ID. Explore loaded videos, filter by keywords or length, then add bookmarks to your own learning queue with topics, manual resume positions and timestamp notes. Saved workspace files contain your annotations and links; refresh YouTube details when reopening them. Playback uses the official YouTube player and restricted or child-directed videos open on YouTube instead.
 <!-- /coolcode:guide -->
 
 ## Use it
@@ -44,7 +44,7 @@ Success: `{ "fetched_at": "ISO timestamp", "data": { "items": [], "nextPageToken
 
 ## Expand or customize
 
-Edit `web/config.json`: append `"Urban gardening"` to `starter_topics` to add a search shortcut, or adjust `max_loaded_videos` between 50 and 1000. User-entered subjects, handles and links work independently of the defaults. Counts and filters derive from fetched records. Larger view limits consume more playlist/detail requests; they do not bypass provider quota or permissions. `api_base` changes the public protected gateway address, never a credential.
+Edit `web/config.json`. Match each `subjects` ID to the [community directory](https://coolcode.ca/directory/) and Feed Harbour. Add hand-picked channel handles without the @ sign to `channels`, verify the publisher and uploads by opening the handle, then reference it in a subject. Use `queries` for search suggestions. Preview a subject with `?subject=internet`. For the original general search shortcuts, append `"Urban gardening"` to `starter_topics` to add a search shortcut, or adjust `max_loaded_videos` between 50 and 1000. User-entered subjects, handles and links work independently of the defaults. Counts and filters derive from fetched records. Larger view limits consume more playlist/detail requests; they do not bypass provider quota or permissions. `api_base` changes the public protected gateway address, never a credential.
 
 Run checks below, then push to `main` to trigger **Browser tool · Check and publish**. Set **Settings → Pages → Source → GitHub Actions**. Successful main runs publish the project subpath without a CNAME. There is no scheduled collector or refresh workflow: source opening, pagination, detail refresh and playback checks fetch metadata on demand. A frontend build does not prove gateway secrets are configured.
 

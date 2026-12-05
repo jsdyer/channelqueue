@@ -19,3 +19,17 @@ test('timestamp links only use canonical YouTube video IDs',()=>{assert.equal(wa
 test('starter configuration expands without fixed topic assumptions',()=>{const c=JSON.parse(fs.readFileSync(new URL('../web/config.json',import.meta.url)));const expanded=[...c.starter_topics,'Urban gardening'];assert.equal(expanded.length,c.starter_topics.length+1);assert.ok(c.max_loaded_videos>=50);assert.equal(parseInput('@urban_gardening').handle,'@urban_gardening');});
 
 test('one serialized UTF-8 budget protects exported backup roundtrips',()=>{const w={...emptyWorkspace(),bookmarks:[{...bookmark(id),notes:Array.from({length:201},()=>({time:0,text:'x'.repeat(10000)}))}]};assert.throws(()=>serializedWorkspace(w),/2 MB/);assert.throws(()=>validateWorkspace(w),/2 MB/);const small={...emptyWorkspace(),bookmarks:[{...bookmark(id),notes:[{time:0,text:'😀'.repeat(1000)}]}]};const data=serializedWorkspace(small);assert.ok(new TextEncoder().encode(data).length<=MAX_FILE_BYTES);assert.deepEqual(validateWorkspace(JSON.parse(data)),small);});
+
+test('community subjects have usable direct handles and editable search phrases',()=>{
+ const c=JSON.parse(fs.readFileSync(new URL('../web/config.json',import.meta.url)));
+ assert.equal(new Set(c.subjects.map(s=>s.id)).size,c.subjects.length);
+ for(const s of c.subjects){
+   assert.match(s.id,/^[a-z][a-z0-9-]*$/);
+   assert.ok(s.title&&s.channels.length&&s.queries.length);
+   for(const h of s.channels){
+     assert.ok(c.channels[h]);
+     assert.equal(parseInput('@'+h).type,'channel');
+   }
+   assert.ok(s.queries.every(q=>q.trim().length>=2&&q.length<=120));
+ }
+});
