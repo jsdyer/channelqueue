@@ -42,6 +42,19 @@ def main():
                 page.goto(f'http://127.0.0.1:{server.server_port}/channelqueue/')
                 assert page.locator('#desk').is_hidden();assert not requests
                 page.locator('#subject').select_option('science')
+                page.get_by_role('button',name='RASC Vancouver').click()
+                assert page.locator('#query').input_value()=='RASC Vancouver'
+                assert 'Search channels' in page.locator('#pending-choice').inner_text()
+                page.get_by_role('button',name='Ocean Networks Canada').click()
+                assert not page.locator('#query').input_value()
+                assert 'Open source' in page.locator('#pending-choice').inner_text()
+                page.locator('#subject').select_option('internet')
+                assert not page.locator('#source-input').input_value()
+                assert not page.locator('#pending-choice').inner_text()
+                assert page.locator('#feed-link').get_attribute('href').endswith('?subject=internet')
+                assert page.locator('#community-link').get_attribute('href').endswith('#internet')
+                assert not page.locator('#agree').is_checked() and page.locator('#start').is_disabled()
+                page.locator('#subject').select_option('science')
                 page.get_by_role('button',name='Ocean Networks Canada').click()
                 assert page.locator('#source-input').input_value()=='@OceanNetworksCanada'
                 assert page.locator('#feed-link').get_attribute('href').endswith('?subject=science')
@@ -52,7 +65,9 @@ def main():
                 page.locator('#results .video-card').first.wait_for()
                 assert 'handle=%40OceanNetworksCanada' in requests[0]
                 count=len(requests)
+                page.locator('#source-input').fill('@myOwnChoice')
                 page.locator('#subject').select_option('internet')
+                assert page.locator('#source-input').input_value()=='@myOwnChoice'
                 page.get_by_role('button',name='RIPE Atlas').click()
                 assert page.locator('#query').input_value()=='RIPE Atlas' and len(requests)==count
                 page.locator('#query').fill('Urban gardening');page.locator('#search-form button').click()

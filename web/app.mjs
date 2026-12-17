@@ -42,14 +42,23 @@ function focusLookup(id){
   if(id==='query')document.querySelector('.search-details').open=true;
   $(id).focus();
 }
+function clearPendingChoice(){
+  // Only the unopened workspace has guide-owned fields. Never erase a visitor's edits.
+  if(accepted||!pendingInput)return;
+  $(pendingInput).value='';
+  pendingInput='';
+  $('pending-choice').textContent='';
+}
 function prefill(id,value,label){
+  clearPendingChoice();
   $(id).value=value;
-  pendingInput=id;
   if(accepted)return focusLookup(id);
+  pendingInput=id;
   $('pending-choice').textContent=`Selected ${label}. Open your workspace below, then choose ${id==='query'?'Search channels':'Open source'}.`;
   $('agree').focus();
 }
 function renderSubject(){
+  clearPendingChoice();
   const subject=config.subjects.find(s=>s.id===$('subject').value);
   $('channel-picks').replaceChildren(...subject.channels.map(handle=>{
     const label=config.channels[handle];

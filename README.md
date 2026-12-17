@@ -3,7 +3,7 @@
 A private research desk for public YouTube videos: collect sources, organize a learning queue, write timestamp notes, and choose where to resume. [Use Channel Queue](https://coolcode.ca/channelqueue/).
 
 <!-- coolcode:guide -->
-Browse Canadian community subjects before opening the workspace. Pick a public channel or a search idea, then submit the filled form after accepting the terms. Each subject links to related Feed Harbour lists and community resources. Paste a public video, playlist or channel URL, a channel @handle, or a video ID. Explore loaded videos, filter by keywords or length, then add bookmarks to your own learning queue with topics, manual resume positions and timestamp notes. Saved workspace files contain your annotations and links; refresh YouTube details when reopening them. Playback uses the official YouTube player and restricted or child-directed videos open on YouTube instead.
+Browse Canadian community subjects and choose a channel or a search phrase. Before you open the workspace, a new choice replaces the previous one and switching subjects clears the selection. Submit the filled form after accepting the terms. Each subject links to related Feed Harbour lists and community resources. Paste a public video, playlist or channel URL, a channel @handle, or a video ID. Explore loaded videos, filter by keywords or length, then add bookmarks to your own learning queue with topics, manual resume positions and timestamp notes. Saved workspace files contain your annotations and links; refresh YouTube details when reopening them. Playback uses the official YouTube player and restricted or child-directed videos open on YouTube instead.
 <!-- /coolcode:guide -->
 
 ## Use it
